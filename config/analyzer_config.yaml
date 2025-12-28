@@ -1,0 +1,488 @@
+# Digital Life Wrapped - Analyzer Configuration
+# This file contains configurable thresholds and settings for content analyzers
+
+# Content Categorizer Settings
+content_categorizer:
+  # Confidence thresholds for different content types (0.0 to 1.0)
+  confidence_thresholds:
+    workout: 0.3        # Minimum score to classify as workout content
+    journal: 0.25       # Minimum score to classify as journal entry
+    todo: 0.4          # Minimum score to classify as task/todo
+    project: 0.3       # Minimum score to classify as project content
+    recurring_task: 0.35  # Minimum score to classify as recurring task
+
+  # Scoring weights for pattern matching
+  scoring_weights:
+    keyword_match: 0.2     # Weight for each keyword match
+    pattern_match: 0.3     # Weight for regex pattern matches
+    measurement_match: 0.2 # Weight for measurement patterns (distance, weight, etc.)
+
+  # Content type patterns - easily extensible for new content types
+  patterns:
+    # Workout and fitness content detection
+    workout:
+      keywords:
+        - gym
+        - workout
+        - exercise
+        - run
+        - running
+        - cardio
+        - weights
+        - lifting
+        - squat
+        - deadlift
+        - bench
+        - press
+        - reps
+        - sets
+        - miles
+        - km
+        - bike
+        - cycling
+        - swim
+        - swimming
+        - yoga
+        - pilates
+        - crossfit
+        - fitness
+        - training
+        - marathon
+        - half marathon
+        - pr
+        - personal record
+        - pb
+        - personal best
+        - muscle
+        - gains
+        - soreness
+        - recovery
+        - rest day
+        - leg day
+        - push day
+        - pull day
+      measurement_patterns:
+        - "\\d+\\s*(?:lb|lbs|kg|pounds?)"      # Weight measurements
+        - "\\d+\\s*(?:mile|miles|km|kilometers?)"  # Distance
+        - "\\d+\\s*(?:min|minutes?|hr|hours?)"     # Time
+        - "\\d+\\s*(?:reps?|repetitions?)"         # Repetitions
+        - "\\d+\\s*(?:sets?)"                      # Sets
+
+    # Journal and reflection content detection
+    journal:
+      keywords:
+        - today
+        - yesterday
+        - feeling
+        - felt
+        - emotions
+        - mood
+        - reflection
+        - thoughts
+        - grateful
+        - gratitude
+        - learned
+        - realized
+        - experience
+        - memory
+        - moment
+        - diary
+        - journal
+        - reflect
+        - meditate
+        - meditation
+        - mindful
+        - anxiety
+        - stress
+        - happy
+        - sad
+        - excited
+        - nervous
+        - peaceful
+      personal_indicators:
+        - "\\bi\\s+(?:feel|felt|am|was|think|thought|believe|wish|hope|want|need)"
+        - "my\\s+(?:day|mood|feelings|thoughts|experience)"
+        - "(?:today|yesterday|this morning|tonight)\\s+(?:i|was|felt)"
+
+    # Task and todo content detection
+    todo:
+      keywords:
+        - todo
+        - task
+        - need to
+        - have to
+        - must
+        - should
+        - remember to
+        - dont forget
+        - don't forget
+        - deadline
+        - due
+        - complete
+        - finish
+        - done
+        - priority
+        - urgent
+        - important
+        - later
+        - tomorrow
+        - next week
+        - schedule
+      task_patterns:
+        - "(?:\\[ \\]|\\[\\s\\]|☐|•|-)\\s*(.+)"    # Checkbox/bullet tasks
+        - "(?:TODO|To-?do):\\s*(.+)"              # TODO: format
+        - "(?:need\\s+to|have\\s+to|must)\\s+(.+)"  # Need to/have to
+        - "(?:remember\\s+to|don\\'?t\\s+forget\\s+to)\\s+(.+)"  # Reminders
+
+    # Project and development content detection
+    project:
+      keywords:
+        - project
+        - build
+        - building
+        - create
+        - creating
+        - develop
+        - developing
+        - design
+        - designing
+        - implement
+        - feature
+        - milestone
+        - goal
+        - objective
+        - planning
+        - roadmap
+        - architecture
+        - framework
+        - system
+        - application
+        - app
+        - website
+        - code
+        - coding
+        - programming
+        - repository
+        - github
+        - commit
+        - branch
+        - merge
+        - deploy
+        - release
+      project_indicators:
+        - "(?:working\\s+on|building|creating|developing)\\s+(.+)"
+        - "(?:project|app|website|system):\\s*(.+)"
+        - "(?:new|latest|current)\\s+(?:project|feature|build)"
+
+    # Recurring task and routine content detection
+    recurring_task:
+      keywords:
+        - daily
+        - weekly
+        - monthly
+        - every
+        - routine
+        - habit
+        - regular
+        - always
+        - usually
+        - typically
+        - often
+        - schedule
+        - recurring
+        - repeat
+        - again
+        - morning routine
+        - evening routine
+        - weekly meeting
+        - standup
+        - review
+      frequency_patterns:
+        - "(?:every|each)\\s+(?:day|week|month|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+        - "(?:daily|weekly|monthly|annually)"
+        - "(?:at\\s+)?\\d{1,2}:\\d{2}(?:\\s*(?:am|pm))?"  # Time patterns
+        - "(?:morning|afternoon|evening|night)\\s+(?:routine|habit)"
+
+  # Emotion and sentiment patterns
+  emotion_patterns:
+    positive:
+      - happy
+      - excited
+      - great
+      - amazing
+      - awesome
+      - fantastic
+      - wonderful
+      - excellent
+      - perfect
+      - love
+      - enjoy
+      - fun
+      - good
+      - better
+      - best
+      - success
+      - achieve
+      - accomplished
+    negative:
+      - sad
+      - angry
+      - frustrated
+      - disappointed
+      - stressed
+      - anxious
+      - worried
+      - upset
+      - bad
+      - terrible
+      - awful
+      - horrible
+      - failed
+      - failure
+      - struggle
+      - difficult
+      - hard
+      - problem
+    neutral:
+      - okay
+      - fine
+      - normal
+      - regular
+      - standard
+      - typical
+      - usual
+      - average
+      - nothing
+      - same
+      - similar
+
+  # Activity patterns for detecting different types of content
+  activity_patterns:
+    productivity:
+      - productive
+      - accomplished
+      - finished
+      - completed
+      - done
+      - progress
+      - work
+      - focus
+    leisure:
+      - relax
+      - fun
+      - enjoy
+      - leisure
+      - vacation
+      - weekend
+      - chill
+      - rest
+    social:
+      - friends
+      - family
+      - social
+      - party
+      - dinner
+      - lunch
+      - meeting
+      - conversation
+
+# Workout Analyzer Settings
+workout_analyzer:
+  # Minimum mentions to consider a category significant
+  min_category_mentions: 2
+
+  # Intensity thresholds
+  intensity_thresholds:
+    high: 0.8
+    medium: 0.5
+    low: 0.2
+
+  # Performance tracking
+  performance:
+    improvement_threshold: 5    # Percentage improvement to mark as significant
+    consistency_threshold: 0.7  # Score above which workouts are considered consistent
+
+# Journal Analyzer Settings
+journal_analyzer:
+  # Emotion detection
+  emotion:
+    min_word_count: 10         # Minimum words for sentiment analysis
+    positive_threshold: 0.1     # Sentiment score above which entry is positive
+    negative_threshold: -0.1    # Sentiment score below which entry is negative
+
+  # Reflection quality
+  reflection:
+    deep_reflection_threshold: 0.3  # Score for deep reflection
+    min_entry_length: 50            # Minimum words for quality analysis
+
+# Task Analyzer Settings
+task_analyzer:
+  # Task detection
+  task_detection:
+    min_task_length: 5          # Minimum characters for valid task
+    max_tasks_per_entry: 20     # Maximum tasks to extract from single entry
+
+  # Productivity metrics
+  productivity:
+    high_productivity_threshold: 15   # Tasks per day for high productivity
+    low_productivity_threshold: 3      # Tasks per day for low productivity
+
+  # Completion tracking
+  completion:
+    good_completion_rate: 70    # Percentage for good completion rate
+    poor_completion_rate: 40    # Percentage for poor completion rate
+
+# Project Analyzer Settings
+project_analyzer:
+  # Project scope estimation
+  scope:
+    small_project_indicators: 2    # Number of indicators for small project
+    large_project_indicators: 5    # Number of indicators for large project
+
+  # Success metrics
+  success:
+    positive_sentiment_threshold: 0.6  # Ratio for successful project
+    challenge_threshold: 0.4          # Ratio indicating challenges
+
+  # Milestone tracking
+  milestones:
+    min_milestone_frequency: 0.2   # Minimum milestone mentions for tracking
+
+# Daily Insights Analyzer Settings
+daily_insights:
+  # Activity scoring
+  activity:
+    busyness_weights:
+      activity_count: 0.4
+      entry_count: 0.4
+      word_count: 0.2
+
+    chill_weights:
+      low_activity: 0.3
+      few_entries: 0.3
+      low_intensity: 0.4
+
+  # Pattern detection
+  patterns:
+    min_days_for_analysis: 7      # Minimum days of data for pattern analysis
+    consistency_cv_threshold: 0.3  # Coefficient of variation for consistency
+
+  # Mood tracking
+  mood:
+    positive_mood_threshold: 60   # Percentage for overall positive mood
+    mood_volatility_high: 0.5     # Standard deviation for high volatility
+
+# Cross-Analysis Settings
+cross_analysis:
+  # Correlation thresholds
+  correlation:
+    min_correlation: 0.3          # Minimum correlation to report
+    strong_correlation: 0.7       # Threshold for strong correlation
+
+  # Data requirements
+  min_data_points: 10            # Minimum data points for cross-analysis
+  min_overlap_days: 5            # Minimum overlapping days between sources
+
+# Performance Settings
+performance:
+  # Batch processing
+  batch_size: 1000               # Number of entries to process at once
+  max_memory_mb: 500             # Maximum memory usage in MB
+
+  # Caching
+  enable_cache: true             # Enable result caching
+  cache_ttl_seconds: 3600        # Cache time-to-live in seconds
+
+# Output Settings
+output:
+  # Verbosity
+  verbose_logging: false         # Enable detailed logging
+  include_debug_info: false      # Include debug information in output
+
+  # Result limits
+  max_sample_entries: 10         # Maximum sample entries in results
+  max_insights_per_category: 20  # Maximum insights per category
+
+  # Formatting
+  decimal_places: 2              # Decimal places for percentages
+  date_format: "%Y-%m-%d"        # Date format for output
+
+# Dynamic Analyzer Registry Configuration
+# This section allows registration of custom analyzers without modifying core code
+analyzer_registry:
+  # Enable automatic discovery of analyzers in specified modules
+  auto_discovery:
+    enabled: true
+    modules:
+      - "src.analyzers.custom"     # Custom analyzer module (create as needed)
+      - "plugins.analyzers"        # Plugin analyzers (create as needed)
+
+  # Custom analyzer definitions
+  # Add new analyzer configurations here to register them dynamically
+  custom_analyzers:
+    # Example custom analyzer (uncomment and modify as needed)
+    # finance_analyzer:
+    #   module: "src.analyzers.finance_analyzer"
+    #   class: "FinanceAnalyzer"
+    #   enabled: true
+    #   config:
+    #     min_transaction_amount: 10
+    #     currency: "USD"
+    #     track_categories: ["food", "transport", "entertainment"]
+    #   supported_data_types: ["documents", "messages"]
+    #   description: "Analyzes financial patterns from text data"
+
+    # Another example
+    # habit_tracker:
+    #   module: "src.analyzers.habit_analyzer"
+    #   class: "HabitAnalyzer"
+    #   enabled: false
+    #   config:
+    #     min_frequency: 3
+    #     track_consistency: true
+    #   supported_data_types: ["documents", "notes"]
+    #   description: "Tracks habit formation and consistency patterns"
+
+  # Analyzer priority settings (lower numbers = higher priority)
+  execution_order:
+    content_categorizer: 1    # Always run first to categorize content
+    workout_analyzer: 10
+    journal_analyzer: 10
+    task_analyzer: 10
+    project_analyzer: 10
+    daily_insights_analyzer: 50  # Run after content-specific analyzers
+
+# Global Analyzer Settings
+global_analyzer_settings:
+  # Memory and performance settings
+  max_parallel_analyzers: 3      # Maximum number of analyzers to run in parallel
+  enable_caching: true           # Enable result caching across analyzers
+  cache_size_mb: 100            # Maximum cache size in MB
+
+  # Error handling
+  continue_on_error: true        # Continue processing if one analyzer fails
+  log_analyzer_errors: true     # Log detailed error information
+
+  # Result aggregation
+  merge_similar_insights: true   # Merge similar insights from different analyzers
+  confidence_threshold: 0.6     # Minimum confidence for including insights
+
+# Extensibility Features
+extensibility:
+  # Plugin system settings
+  plugin_directories:
+    - "plugins/"               # Local plugins directory
+    - "~/.digital-life-wrapped/plugins/"  # User plugins directory
+
+  # API endpoints for remote analyzers (future feature)
+  remote_analyzers:
+    enabled: false
+    timeout_seconds: 30
+    # endpoints:
+    #   - url: "http://localhost:8080/analyze"
+    #     name: "remote_sentiment"
+    #     auth_token: "your-token-here"
+
+  # Configuration validation
+  validate_configs: true        # Validate analyzer configurations on load
+  strict_mode: false           # Fail if any analyzer configuration is invalid

@@ -1,0 +1,106 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Output directories
+output/
+test_output*/
+results*/
+*_wrapped_*/
+*_ingest_*/
+enhanced_output*/
+quick_ingest*/
+
+# Generated reports
+*.html
+digital_life_wrapped_*.html
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Personal data files (protect user privacy)
+# Uncomment these if you want to prevent accidental commits of personal data
+# *.json
+# *.csv
+# *.txt
+# *.xml
+# *.db
+# *.sqlite
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+*.cache
+
+# Test files (sample data in sources/test_data/ is okay to commit)
+personal_data/
+
+# Personal/Custom configuration files
+sources/*_personal*.yaml
+sources/*_custom*.yaml
+sources/daniel_*.yaml
+sources/my_*.yaml
+# Keep template and demo configs
+!sources/data_sources_template.yaml
+!sources/demo_config.yaml
+!sources/test_config.yaml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# pytest
+.pytest_cache/

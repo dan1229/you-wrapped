@@ -1,0 +1,13 @@
+data_sources:
+  example_photos:
+    type: photos
+    path: ~/Pictures
+    description: My photo library
+    enabled: true
+
+  example_notes:
+    type: notes
+    path: ~/Documents/Notes
+    description: My notes
+    file_extensions: [".md", ".txt"]
+    enabled: false

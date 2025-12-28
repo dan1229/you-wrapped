@@ -1,0 +1,35 @@
+[flake8]
+# Recommend matching the black line length (default 88),
+# rather than using the flake8 default of 79:
+max-line-length = 88
+
+
+exclude =
+    client/
+    venv/
+    .github
+    .git
+    build
+    dist
+    migrations
+    __pycache__
+    manage.py
+    settings.py
+    env
+    .env
+    ./env
+    env/
+    .env/
+
+extend-ignore =
+    # See https://github.com/PyCQA/pycodestyle/issues/373
+    # whitespace before ':' (conflicts with Black)
+    E203,
+    # Bad trailing comma (conflicts with Black)
+    E231,
+    # line too long (let Black handle formatting)
+    E501,
+    # line break before binary operator (conflicts with Black)
+    W503,
+    # line break after binary operator (conflicts with Black)
+    W504 

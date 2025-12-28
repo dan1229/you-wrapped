@@ -1,0 +1,37 @@
+# Digital Life Wrapped - Data Sources Configuration
+# Edit the paths below to point to your data, then run:
+# python main.py --config data_sources.yaml
+
+data_sources:
+  my_photos:
+    type: photos
+    path: ~/Photos
+    description: Main photo library
+    enabled: true
+
+  my_documents:
+    type: documents
+    path: ~/Documents
+    description: Personal documents
+    enabled: true
+
+  # Uncomment and configure additional sources as needed:
+
+  # whatsapp_messages:
+  #   type: messages
+  #   path: ~/Downloads/whatsapp_export.txt
+  #   description: WhatsApp chat export
+  #   enabled: true
+
+  # location_history:
+  #   type: locations
+  #   path: ~/Downloads/location_history.json
+  #   description: GPS location data
+  #   enabled: true
+
+  # journal_notes:
+  #   type: notes
+  #   path: ~/Notes
+  #   description: Personal notes and journal
+  #   enabled: true
+  #   file_extensions: [".md", ".txt"]

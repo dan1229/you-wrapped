@@ -1,0 +1,15 @@
+data_sources:
+  # Sample test data (working path)
+  test_documents:
+    type: documents
+    path: ./sources/test_data
+    description: Sample test data for demonstration
+    enabled: true
+
+  # Your actual notes - UPDATE the path below to your real directory
+  # my_notes:
+  #   type: notes
+  #   path: ~/Notes
+  #   description: Personal notes and journal
+  #   file_extensions: [".md", ".txt"]
+  #   enabled: true

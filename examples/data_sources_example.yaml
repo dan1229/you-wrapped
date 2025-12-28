@@ -1,0 +1,109 @@
+# Digital Life Wrapped - Data Sources Configuration Example
+# This file demonstrates how to configure various data sources for analysis
+# Copy this file to 'sources/data_sources.yaml' and customize the paths
+
+data_sources:
+  # Photo Library Analysis
+  main_photos:
+    type: photos
+    path: ~/Photos
+    description: Main photo library from Photos app
+    enabled: true
+    # Optional: Specific file extensions to include
+    # file_extensions: [".jpg", ".jpeg", ".png", ".heic", ".raw"]
+    # Optional: Whether to search subdirectories (default: true)
+    # recursive: true
+
+  # Alternative photo sources
+  phone_backup_photos:
+    type: photos
+    path: ~/Documents/Phone Backup/Photos
+    description: Backed up phone photos
+    enabled: false  # Disabled to avoid duplicates
+
+  # Messaging Data
+  whatsapp_export:
+    type: messages
+    path: ~/Downloads/WhatsApp Chat Export.txt
+    description: WhatsApp chat export file
+    enabled: false  # Enable when you have the export file
+    # Note: Export from WhatsApp > Settings > Chats > Chat History > Export Chat
+
+  ios_messages:
+    type: messages
+    path: ~/Documents/iPhone Backup/messages.json
+    description: iOS Messages backup
+    enabled: false
+
+  # Location Data
+  google_location_history:
+    type: locations
+    path: ~/Downloads/Takeout/Location History/Location History.json
+    description: Google Takeout location data
+    enabled: false
+    # Note: Get from Google Takeout > Location History
+
+  # Document Analysis
+  personal_documents:
+    type: documents
+    path: ~/Documents/Personal
+    description: Personal documents and files
+    enabled: true
+    file_extensions: [".pdf", ".docx", ".doc", ".txt", ".md", ".rtf"]
+    recursive: true
+
+  work_documents:
+    type: documents
+    path: ~/Documents/Work
+    description: Work-related documents
+    enabled: false  # Disable for personal analysis
+
+  # Note-taking and Journaling
+  obsidian_notes:
+    type: notes
+    path: ~/Documents/Obsidian Vault
+    description: Personal knowledge base and journal
+    enabled: true
+    file_extensions: [".md", ".txt"]
+    recursive: true
+
+  day_one_journal:
+    type: notes
+    path: ~/Documents/Day One Export
+    description: Exported journal entries
+    enabled: false
+
+  # Creative Writing
+  writing_projects:
+    type: documents
+    path: ~/Documents/Writing
+    description: Creative writing and blog posts
+    enabled: true
+    file_extensions: [".md", ".txt", ".docx"]
+    recursive: true
+
+# Configuration Tips:
+#
+# 1. Start Small: Enable just one or two sources first to test the analysis
+#
+# 2. Privacy: Only include data you're comfortable analyzing
+#
+# 3. File Types: The system auto-detects file types, but you can specify extensions
+#
+# 4. Path Formats:
+#    - Use ~ for home directory: ~/Photos
+#    - Absolute paths work: /Users/username/Photos
+#    - Relative paths work: ./data/photos
+#
+# 5. Performance: Large directories (100,000+ files) may take longer to process
+#
+# 6. Data Sources by Type:
+#    - photos: Directory of image files (JPG, PNG, HEIC, etc.)
+#    - messages: Text files, JSON, CSV exports from messaging apps
+#    - locations: GPS data files (JSON, KML, GPX)
+#    - documents: Text documents (PDF, DOCX, TXT, MD)
+#    - notes: Personal notes and journal entries (MD, TXT)
+#
+# Usage:
+#   python main.py --config sources/data_sources.yaml
+#   python main.py --config sources/data_sources.yaml --list-sources

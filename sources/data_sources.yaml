@@ -1,0 +1,38 @@
+'# Digital Life Wrapped - Data Sources Configuration': null
+'# This file defines all your data sources for analysis': null
+? ''
+: null
+data_sources:
+  my_photos:
+    type: photos
+    path: ~/Photos
+    description: Main photo library
+    enabled: true
+  whatsapp_messages:
+    type: messages
+    path: ~/Downloads/whatsapp_export.txt
+    description: WhatsApp chat export
+    enabled: true
+  location_history:
+    type: locations
+    path: ~/Downloads/location_history.json
+    description: Google Takeout location data
+    enabled: true
+  my_documents:
+    type: documents
+    path: ~/Documents
+    description: Personal documents and writing
+    enabled: true
+  journal_notes:
+    type: notes
+    path: ~/Notes/Journal
+    description: Daily journal and notes
+    enabled: true
+    file_extensions:
+    - .md
+    - .txt
+  work_documents:
+    type: documents
+    path: ~/Work/Documents
+    description: Work-related documents
+    enabled: false

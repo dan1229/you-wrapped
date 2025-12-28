@@ -1,0 +1,36 @@
+{
+  "name": "Digital Life Wrapped",
+  "short_name": "Life Wrapped",
+  "description": "Your personal analytics year in review",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#FF6B6B",
+  "background_color": "#2D3436",
+  "icons": [
+    {
+      "src": "/web/assets/icons/icon-64x64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/web/assets/icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/web/assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/web/assets/icons/icon-256x256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/web/assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+data_sources:
+  test_documents:
+    type: documents
+    path: ./sources/test_data
+    description: Test documents for demonstration
+    enabled: true
+
+  # Example of other sources (disabled for demo)
+  my_photos:
+    type: photos
+    path: ~/Photos
+    description: Main photo library
+    enabled: false
+
+  my_documents:
+    type: documents
+    path: ~/Documents
+    description: Personal documents and writing
+    enabled: false
+
+  journal_notes:
+    type: notes
+    path: ~/Notes
+    description: Daily journal and notes
+    enabled: false
+    file_extensions:
+    - .md
+    - .txt
+
+  whatsapp_messages:
+    type: messages
+    path: ~/Downloads/whatsapp_export.txt
+    description: WhatsApp chat export
+    enabled: false

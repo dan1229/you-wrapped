@@ -1,0 +1,104 @@
+[
+  {
+    "timestamp": "2025-01-15T09:30:00Z",
+    "sender": "Me",
+    "text": "Good morning! Hope you have an amazing day today 😊",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-01-15T09:35:00Z",
+    "sender": "Alex",
+    "text": "Thanks! You too! How's the new project going?",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-02-14T14:20:00Z",
+    "sender": "Me",
+    "text": "Happy Valentine's Day! ❤️ Love you so much",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-03-10T18:45:00Z",
+    "sender": "Mom",
+    "text": "Don't forget about dinner this Sunday!",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-03-10T18:50:00Z",
+    "sender": "Me",
+    "text": "Wouldn't miss it! What can I bring?",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-04-22T11:15:00Z",
+    "sender": "Me",
+    "text": "Just finished an incredible book! The storytelling was absolutely phenomenal. I'm feeling so inspired to write something myself.",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-05-03T16:22:00Z",
+    "sender": "Sam",
+    "text": "Want to go hiking this weekend? The weather looks perfect!",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-05-03T16:25:00Z",
+    "sender": "Me",
+    "text": "Absolutely! I've been wanting to get out in nature. Let's do it! 🏔️",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-06-18T20:30:00Z",
+    "sender": "Me",
+    "text": "The sunset tonight is breathtaking. Sometimes I forget how beautiful the world can be.",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-07-04T12:00:00Z",
+    "sender": "Me",
+    "text": "Happy 4th of July! 🇺🇸 Grateful for freedom, friends, and fireworks!",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-08-15T22:45:00Z",
+    "sender": "Me",
+    "text": "Working late again but making great progress on the project. Feeling productive!",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-09-02T08:15:00Z",
+    "sender": "Jordan",
+    "text": "How was your vacation? I want to hear all about it!",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-09-02T08:20:00Z",
+    "sender": "Me",
+    "text": "It was incredible! Visited three new countries and tried so many amazing foods. I feel refreshed and inspired.",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-10-31T19:00:00Z",
+    "sender": "Me",
+    "text": "Happy Halloween! 🎃 Hope everyone has a spooky good time tonight!",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-11-28T17:30:00Z",
+    "sender": "Me",
+    "text": "Thankful for so many things this year - family, friends, health, and new opportunities. Grateful heart ❤️",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-12-25T10:00:00Z",
+    "sender": "Me",
+    "text": "Merry Christmas everyone! 🎄 Wishing you all joy, love, and happiness today and always.",
+    "platform": "sample"
+  },
+  {
+    "timestamp": "2025-12-31T23:55:00Z",
+    "sender": "Me",
+    "text": "Five minutes until 2025! What an incredible year it's been. Ready for new adventures ahead! 🎊",
+    "platform": "sample"
+  }
+]
